@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Events — Search Fund Coalition</title>
+<meta name="description" content="Free monthly webinars and local meetups, ticketed ETA Deal Team Days and the ETA Capital Forum, plus weekly office hours for SFC Pro members.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="page"></div>
+<script src="assets/js/site.js"></script>
+<script>
+/* ==========================================================================
+   EVENTS
+   The honest tiering the client asked for: free meetups and webinars, ticketed
+   premium days, members-only office hours. The partner logos belong here more
+   than anywhere — the lenders and advisors ARE the draw of an event.
+   ========================================================================== */
+(function(){
+  var S = SFC.S;
+  SFC.render([
+    S.nav({ tone:"dark", page:"events" }),
+    S.heroPage({
+      eyebrow: "Events",
+      head: "Some are free. Some are worth paying for.",
+      lede: "From ETA Deal Team Day to monthly panels and networking &mdash; connect, learn and " +
+            "grow with our high-impact gatherings. Free meetups and webinars are open to anyone; " +
+            "the bigger days are ticketed; office hours are for SFC Pro members."
+    }),
+
+    /* the full list, with the event photographs */
+    S.events({ pad:"p-big" }),
+
+    /* who you'd actually be in the room with */
+    S.partners({ pad:"p-mid", tone:"dark" }),
+
+    /* what a room full of the same people is for */
+    S.problem({ pad:"p-big",
+      head: 'Everyone in the room has had<br>the same bad Tuesday.' }),
+
+    S.community({ pad:"p-big", tone:"dark", wrap:"wrap-w", hw:92 }),
+
+    S.next({ eyebrow:"Want the smaller room?",
+      head:"SearcherBoost adds a peer group and weekly office hours.",
+      href:"searcherboost.html", cta:"See SearcherBoost" }),
+
+    S.newsletter({ pad:"p-big", tone:"dark", em:true,
+      head:"Events go out to the list first.",
+      cta:"Join free" }),
+    S.footer()
+  ]);
+})();
+</script>
+</body>
+</html>

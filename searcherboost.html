@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SearcherBoost — Search Fund Coalition</title>
+<meta name="description" content="Accountability, expert office hours and a private community for seriously active searchers. SFC Basic is free; SFC Pro is $99/month with a 3-month minimum.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="page"></div>
+<script src="assets/js/site.js"></script>
+<script>
+/* ==========================================================================
+   SEARCHERBOOST — the offer page, and the only page that should be dense.
+   Everything about the membership resolves here in full: what you get, why it
+   works, what it produced, who it's for, what it costs. This is where someone
+   arrives ready to decide, so nothing is a glimpse and nothing links away.
+   ========================================================================== */
+(function(){
+  var S = SFC.S;
+  SFC.render([
+    S.nav({ tone:"dark", page:"searcherboost" }),
+    S.heroPage({
+      eyebrow: "SearcherBoost",
+      head: 'The support you need to <em class="ital">acquire and operate</em>.',
+      lede: "SearcherBoost is the byproduct of years of event and community-based support from " +
+            "Search Fund Coalition. We know the journey of a Searcher can be long, lonely and " +
+            "exhausting &mdash; which is why, if you&rsquo;re reading this, you&rsquo;ve come to " +
+            "the right place."
+    }),
+
+    /* all five benefits, in full */
+    S.benefits({ pad:"p-big" }),
+    S.why({ pad:"p-mid", tone:"dark" }),
+
+    /* the full itemised cohort ledger — the strongest thing we have */
+    S.proof({ pad:"p-big" }),
+
+    /* and the same result, as one person */
+    S.story({ pad:"p-big", tone:"dark" }),
+
+    /* fit before price: disqualify honestly, then ask */
+    S.fit({ pad:"p-big" }),
+    S.tiers({ pad:"p-huge", tone:"dark" }),
+
+    /* where a member sits in the wider thing */
+    S.journey({ pad:"p-big" }),
+    S.testimonials({ pad:"p-big", tone:"dark" }),
+
+    /* the badge is a member-facing idea, so it belongs on the member page */
+    S.badge({ pad:"p-huge" }),
+
+    S.apply({ pad:"p-huge", tone:"dark" }),
+    S.footer()
+  ]);
+})();
+</script>
+</body>
+</html>

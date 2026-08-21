@@ -1,0 +1,869 @@
+/* ==========================================================================
+   SEARCH FUND COALITION — round 2
+   Built from client feedback. Three directions, one corrected content model.
+   Honeycomb is an ACCENT here, not the substrate.
+   ========================================================================== */
+
+/* ------------------------------------------------------------ reset/base */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+/* The page ground is white. (In the old review build this lived on #stage, with
+   body left near-black behind the switcher chrome — without that wrapper the
+   dark body showed through every section that paints no background of its own.) */
+body{margin:0;background:var(--white);font-family:var(--sans);color:var(--ink)}
+/* #page is also the containing block .nav is positioned against, and the clip
+   that stops a bleeding hero from causing sideways scroll. */
+#page{position:relative;background:var(--white);overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+input{font:inherit}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
+ul{padding:0;list-style:none}
+
+:root{
+  /* four brand colours only */
+  --black:#000; --white:#fff; --emerald:#50C878; --olive:#BCB565;
+
+  --ink:#101010;
+  --ink-70:rgba(16,16,16,.70);
+  --ink-45:rgba(16,16,16,.46);
+  --ink-25:rgba(16,16,16,.24);
+  --ink-12:rgba(16,16,16,.11);
+  --ink-06:rgba(16,16,16,.055);
+  --paper:#F7F5EE;
+  --paper-2:#EFEBDF;
+  --paper-3:#E4DFCC;
+  --card:#FCFBF6;
+  --felt:#141413;
+  --felt-2:#1E1E1C;
+
+  --sans:"Helvetica Neue",Helvetica,Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --serif:"Iowan Old Style",Charter,Georgia,"Times New Roman",serif;
+  --display:Didot,"Bodoni 72","Playfair Display","Iowan Old Style",Georgia,serif;
+  --mono:"SF Mono",ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;
+
+  --nav-h:78px;
+
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.4'/></svg>");
+}
+
+/* --------------------------------------------------------------- layout */
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.wrap-n{width:min(720px,90vw);margin:0 auto}
+.wrap-w{width:min(1440px,94vw);margin:0 auto}
+section{position:relative}
+.p-huge{padding:13vh 0}
+.p-big{padding:8rem 0}
+.p-mid{padding:5.5rem 0}
+.p-small{padding:3rem 0}
+.p-tight{padding:1.5rem 0}
+.above{position:relative;z-index:2}
+
+/* ---------------------------------------------------------------- type */
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--ink-45)}
+.eyebrow .em{color:var(--emerald)}
+.lede{font-size:clamp(17px,1.4vw,20px);line-height:1.62;color:var(--ink-70)}
+.small{font-size:13.5px;line-height:1.62;color:var(--ink-45)}
+.h-xl{font-size:clamp(44px,6.6vw,92px);line-height:.96;letter-spacing:-.035em;font-weight:600}
+.h-lg{font-size:clamp(34px,4.3vw,60px);line-height:1.04;letter-spacing:-.028em;font-weight:600}
+.h-md{font-size:clamp(26px,2.9vw,39px);line-height:1.12;letter-spacing:-.02em;font-weight:600}
+.h-sm{font-size:clamp(19px,1.8vw,24px);line-height:1.26;letter-spacing:-.012em;font-weight:600}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.018em}
+.display{font-family:var(--display);font-weight:400;letter-spacing:-.02em}
+.mono{font-family:var(--mono)}
+.ital{font-style:italic}
+.em-word{color:var(--emerald)}
+.maxw{max-width:60ch}.maxw-s{max-width:44ch}
+.mt1{margin-top:1rem}.mt2{margin-top:2rem}.mt3{margin-top:3.2rem}.mt4{margin-top:5rem}
+.mb1{margin-bottom:1rem}.mb2{margin-bottom:2rem}.mb3{margin-bottom:3.2rem}
+.nowrap{white-space:nowrap}
+.hide-sm{display:initial}
+@media(max-width:760px){.hide-sm{display:none}}
+
+.aside{font-family:var(--mono);font-size:11.5px;line-height:1.72;color:var(--ink-45);
+  border-left:2px solid var(--olive);padding-left:14px;max-width:56ch}
+.aside b{font-weight:400;color:var(--ink)}
+.on-dark .aside{color:rgba(255,255,255,.55);border-color:var(--olive)}
+.on-dark .aside b{color:#fff}
+
+/* ------------------------------------------------------------- buttons */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.55em;background:var(--ink);
+  color:var(--white);font-size:14.5px;border-radius:2px;text-decoration:none;
+  transition:transform .2s cubic-bezier(.2,.8,.3,1),background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);background:#282826;box-shadow:0 10px 22px rgba(0,0,0,.16)}
+.btn-em{background:var(--emerald);color:#06210f}
+.btn-em:hover{background:#45b46b}
+.btn-line{background:none;color:var(--ink);border:1px solid var(--ink-25);padding:.9em 1.45em}
+.btn-line:hover{background:var(--ink);color:var(--white)}
+.on-dark .btn{background:var(--white);color:var(--black)}
+.on-dark .btn-em{background:var(--emerald);color:#06210f}
+.on-dark .btn-line{color:#fff;border-color:rgba(255,255,255,.3);background:none}
+.on-dark .btn-line:hover{background:#fff;color:#000}
+
+.capture{display:flex;gap:8px;max-width:470px;flex-wrap:wrap}
+.capture input{flex:1 1 230px;padding:.95em 1.05em;border:1px solid var(--ink-25);
+  background:transparent;border-radius:2px;color:inherit;min-width:0}
+.capture input::placeholder{color:var(--ink-45)}
+.capture input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.on-dark .capture input{border-color:rgba(255,255,255,.28);color:#fff}
+.on-dark .capture input::placeholder{color:rgba(255,255,255,.45)}
+.capture-note{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-45);
+  margin-top:10px;text-transform:uppercase}
+.on-dark .capture-note{color:rgba(255,255,255,.45)}
+
+/* ------------------------------------------------------------------ nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;padding:24px 0}
+.nav .wrap-w{display:flex;align-items:center;gap:2rem}
+.nav-mark{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;
+  font-size:15px;text-decoration:none}
+.nav-mark .m{width:15px;height:17.3px;background:var(--ink);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.nav-links{display:flex;gap:1.55rem;font-size:13.5px;color:var(--ink-70);margin-left:1rem}
+.nav-links a{text-decoration:none;position:relative;padding-bottom:2px}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:currentColor;transition:right .3s cubic-bezier(.2,.8,.3,1)}
+.nav-links a:hover::after{right:0}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:1rem;font-size:13.5px}
+.on-dark .nav-mark .m{background:#fff}
+.on-dark .nav,.on-dark .nav-links{color:rgba(255,255,255,.74)}
+.on-dark .nav-mark{color:#fff}
+@media(max-width:940px){.nav-links{display:none}}
+
+/* ============================================== HONEYCOMB — ACCENT ONLY ===
+   Client: "too much of it right now… use it more as an accent."
+   So: no full-bleed reactive field. Three restrained uses only —
+   (1) a soft corner drift behind a hero, at very low opacity
+   (2) small hex bullets / marks
+   (3) the face mosaic, which is the one place the shape carries meaning
+   ======================================================================== */
+.hexdrift{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.5}
+.hexdrift canvas{display:block;width:100%;height:100%}
+
+.hex-bullet{display:inline-block;width:9px;height:10.4px;flex:0 0 9px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--ink);margin-right:.75em;transform:translateY(2px)}
+.hex-bullet.em{background:var(--emerald)}
+.on-dark .hex-bullet{background:#fff}
+.on-dark .hex-bullet.em{background:var(--emerald)}
+
+.hex-rule{display:flex;align-items:center;gap:9px;color:var(--ink-25)}
+.hex-rule::before,.hex-rule::after{content:"";height:1px;background:currentColor;flex:1}
+
+/* ------------------------------------------------------- FACE MOSAIC */
+.mosaic{position:relative;width:100%}
+.mosaic-stage{position:relative;margin:0 auto}
+.cell{position:absolute;transition:transform .5s cubic-bezier(.2,.8,.3,1),filter .45s ease,
+  opacity .6s ease;filter:drop-shadow(0 4px 8px rgba(0,0,0,.13))}
+.cell.pre{opacity:0;transform:translate3d(0,22px,0) scale(.85)}
+.cell.in{opacity:1;transform:none}
+.cell-face{width:100%;height:100%;overflow:hidden;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--paper-3)}
+.cell-face img{width:100%;height:100%;object-fit:cover;
+  filter:saturate(.2) contrast(1.03);transition:filter .5s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.cell-lift{width:100%;height:100%;transition:transform .42s cubic-bezier(.2,.8,.3,1)}
+.cell:hover{z-index:30;filter:drop-shadow(0 16px 24px rgba(0,0,0,.28))}
+.cell:hover .cell-lift{transform:translateY(-8px) scale(1.05)}
+.cell:hover .cell-face img{filter:saturate(1) contrast(1);transform:scale(1.06)}
+/* cycling: a tile fading from one member to the next */
+.cell-face img.swap{opacity:0;transition:opacity .55s ease}
+.cell.blank .cell-face{background:var(--paper-2)}
+.cell.blank{filter:drop-shadow(0 2px 4px rgba(0,0,0,.07))}
+.cell.blank:hover{filter:drop-shadow(0 2px 4px rgba(0,0,0,.07))}
+.cell.emer .cell-face{background:var(--emerald)}
+.on-dark .cell.blank .cell-face{background:#26262300}
+.on-dark .cell.blank{filter:none;border:0}
+.on-dark .cell-face{background:#232320}
+.cell-cap{position:absolute;left:50%;top:calc(100% + 8px);
+  transform:translateX(-50%) translateY(-4px);opacity:0;pointer-events:none;white-space:nowrap;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;line-height:1.5;
+  background:var(--ink);color:var(--white);padding:5px 9px;border-radius:2px;
+  transition:opacity .2s,transform .2s;z-index:40;text-align:center}
+.cell:hover .cell-cap{opacity:1;transform:translateX(-50%) translateY(0)}
+.on-dark .cell-cap{background:#fff;color:#000}
+
+/* live counter that sits with the mosaic */
+.pool-note{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-45);display:flex;align-items:center;gap:9px}
+.pool-note .pulse{width:6px;height:6px;border-radius:50%;background:var(--emerald);
+  animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.on-dark .pool-note{color:rgba(255,255,255,.5)}
+
+/* ================================================ LOGOS — PLAIN, NO HEX ===
+   Client: "partner section feels a little busy. We would simplify the way the
+   logos are shown instead of putting everything in hexagons."
+   ======================================================================== */
+.logos{overflow:hidden;position:relative;padding:8px 0;--tick-dur:64s}
+.logos::before,.logos::after{content:"";position:absolute;top:0;bottom:0;width:14%;z-index:5;
+  pointer-events:none}
+.logos::before{left:0;background:linear-gradient(90deg,var(--tick-bg,#fff),transparent)}
+.logos::after{right:0;background:linear-gradient(270deg,var(--tick-bg,#fff),transparent)}
+.logos-track{display:flex;align-items:center;gap:clamp(2.6rem,5vw,5rem);width:max-content;
+  animation:tick var(--tick-dur) linear infinite}
+.logos.paused .logos-track{animation-play-state:paused}
+@keyframes tick{to{transform:translate3d(-50%,0,0)}}
+.logo-i{flex:0 0 auto;height:36px;display:grid;place-items:center;opacity:.55;
+  transition:opacity .3s,filter .3s}
+.logo-i img{max-height:100%;max-width:150px;width:auto;object-fit:contain;
+  filter:grayscale(1) contrast(.95)}
+.logo-i:hover{opacity:1}
+.logo-i:hover img{filter:grayscale(0)}
+.on-dark .logo-i img{filter:grayscale(1) brightness(3.4) contrast(.75)}
+.on-dark .logo-i{opacity:.5}
+.on-dark .logo-i:hover{opacity:1}
+/* static grid alternative */
+.logos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:clamp(1.6rem,3.4vw,3.2rem);align-items:center}
+.logos-grid .logo-i{height:32px;opacity:.5}
+
+/* ------------------------------------------------------------- STATS/PROOF */
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));
+  gap:clamp(1.2rem,2.4vw,2.4rem)}
+.proof .p{border-top:2px solid var(--ink);padding-top:1.1rem}
+.proof .p.em{border-color:var(--emerald)}
+.proof .n{font-size:clamp(40px,4.6vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1;
+  font-variant-numeric:tabular-nums}
+.proof .l{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-45);margin-top:.7rem;line-height:1.6}
+.on-dark .proof .p{border-color:rgba(255,255,255,.5)}
+.on-dark .proof .p.em{border-color:var(--emerald)}
+.on-dark .proof .l{color:rgba(255,255,255,.5)}
+
+/* cohort receipt — a tally, not a stat block */
+.tally{border-top:1px solid var(--ink-25);max-width:420px}
+.tally .r{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding:.7rem 0;border-bottom:1px solid var(--ink-12)}
+.tally .k{color:var(--ink-70);font-size:14.5px}
+.tally .v{font-size:21px;font-weight:600;letter-spacing:-.022em;font-variant-numeric:tabular-nums}
+.tally .r.em .k,.tally .r.em .v{color:var(--emerald)}
+.on-dark .tally{border-color:rgba(255,255,255,.3)}
+.on-dark .tally .r{border-color:rgba(255,255,255,.13)}
+.on-dark .tally .k{color:rgba(255,255,255,.72)}
+
+/* ----------------------------------------------------- PRICING — 3 TIERS */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,1.8vw,1.5rem);
+  align-items:stretch}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--card);border:1px solid var(--ink-12);padding:2rem 1.85rem 2.1rem;
+  display:flex;flex-direction:column;position:relative;
+  transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s,border-color .35s}
+.tier:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.tier.feat{border-color:var(--ink);border-width:1.5px}
+.tier.feat::before{content:"Most searchers start here";position:absolute;top:-1px;left:-1.5px;
+  right:-1.5px;background:var(--ink);color:var(--white);font-family:var(--mono);font-size:9px;
+  letter-spacing:.14em;text-transform:uppercase;padding:6px 0;text-align:center}
+.tier.feat{padding-top:3rem}
+.tier-n{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-45)}
+.tier-p{font-size:38px;font-weight:600;letter-spacing:-.035em;line-height:1;margin:.9rem 0 .3rem}
+.tier-p sup{font-size:17px;top:-.78em;position:relative;font-weight:400;margin-right:-1px}
+.tier-p .per{font-size:13.5px;letter-spacing:0;font-weight:400;color:var(--ink-45)}
+.tier-min{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-45)}
+.tier-d{font-size:14.5px;line-height:1.6;color:var(--ink-70);margin-top:1.1rem;
+  padding-top:1.1rem;border-top:1px solid var(--ink-12)}
+.tier ul{display:grid;gap:.66rem;margin-top:1.2rem}
+.tier li{display:flex;font-size:14px;line-height:1.52}
+.tier .cta{margin-top:auto;padding-top:1.7rem}
+.tier.free{background:transparent}
+.on-dark .tier{background:var(--felt-2);border-color:rgba(255,255,255,.14)}
+.on-dark .tier.feat{border-color:#fff}
+.on-dark .tier.feat::before{background:#fff;color:#000}
+.on-dark .tier-d{border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.72)}
+.on-dark .tier.free{background:transparent}
+
+/* ---- compact price row (homepage) --------------------------------------
+   Three plain columns split by rules, not three cards. The bordered card table
+   stays on SearcherBoost, so the two never read as the same component. */
+.tier-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid var(--ink-25)}
+.tier-min-card{display:flex;flex-direction:column;gap:.5rem;padding:1.5rem 1.6rem 1.6rem;
+  border-bottom:1px solid var(--ink-12);border-right:1px solid var(--ink-12)}
+.tier-min-card:first-child{padding-left:0}
+.tier-min-card:last-child{border-right:0}
+.tier-min-card.em{border-top:2px solid var(--emerald);margin-top:-1px}
+.tier-min-card .p{font-size:31px;font-weight:600;letter-spacing:-.035em;line-height:1}
+.tier-min-card .p sup{font-size:15px;top:-.72em;position:relative;font-weight:400}
+.tier-min-card .p i{font-size:12.5px;letter-spacing:0;font-weight:400;font-style:normal;
+  color:var(--ink-45)}
+.tier-min-card .d{font-size:13.5px;line-height:1.55;color:var(--ink-70)}
+@media(max-width:760px){
+  .tier-row{grid-template-columns:1fr}
+  .tier-min-card{border-right:0;padding-left:0}
+}
+.on-dark .tier-row{border-color:rgba(255,255,255,.3)}
+.on-dark .tier-min-card{border-color:rgba(255,255,255,.14)}
+.on-dark .tier-min-card .d{color:rgba(255,255,255,.7)}
+.on-dark .tier-min-card .p i{color:rgba(255,255,255,.45)}
+
+/* ------------------------------------------------------- EVENTS, TIERED */
+.ev{display:grid;grid-template-columns:auto 1fr auto;gap:1.5rem;align-items:baseline;
+  padding:1.3rem 0;border-top:1px solid var(--ink-12);transition:padding-left .3s}
+.ev:last-child{border-bottom:1px solid var(--ink-12)}
+.ev:hover{padding-left:11px}
+.ev .t{font-size:17.5px;letter-spacing:-.012em}
+.ev .t span{color:var(--ink-45);font-size:14px;display:block;margin-top:.25rem}
+.ev .c{font-family:var(--mono);font-size:10px;letter-spacing:.09em;color:var(--ink-45);
+  text-transform:uppercase;white-space:nowrap}
+@media(max-width:700px){.ev{grid-template-columns:1fr;gap:.4rem}.ev .c{white-space:normal}}
+.on-dark .ev{border-color:rgba(255,255,255,.14)}
+.on-dark .ev .t span,.on-dark .ev .c{color:rgba(255,255,255,.5)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+  text-transform:uppercase;padding:.35em .6em;border:1px solid currentColor;border-radius:2px;
+  white-space:nowrap}
+.tag.free{color:#2f8a52}
+.tag.prem{color:var(--ink);background:var(--olive);border-color:var(--olive)}
+.tag.pro{color:var(--white);background:var(--ink);border-color:var(--ink)}
+.on-dark .tag.free{color:var(--emerald)}
+.on-dark .tag.pro{background:#fff;color:#000;border-color:#fff}
+
+/* --------------------------------------------------------- FIT / NOT FIT */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink-12)}
+.fit>div{padding:2rem 2rem 2.2rem;border-bottom:1px solid var(--ink-12)}
+.fit>div:first-child{border-right:1px solid var(--ink-12)}
+.fit h3{font-size:18px;margin-bottom:1.1rem;font-weight:600}
+.fit li{display:flex;font-size:15px;line-height:1.55;margin-bottom:.7rem;color:var(--ink-70)}
+.fit .x{width:9px;height:9px;flex:0 0 9px;margin-right:.75em;margin-top:.45em;position:relative}
+.fit .x::before,.fit .x::after{content:"";position:absolute;left:0;top:4px;width:9px;height:1.5px;
+  background:var(--ink-25)}
+.fit .x::before{transform:rotate(45deg)}.fit .x::after{transform:rotate(-45deg)}
+@media(max-width:760px){.fit{grid-template-columns:1fr}.fit>div:first-child{border-right:0}}
+.on-dark .fit,.on-dark .fit>div{border-color:rgba(255,255,255,.14)}
+.on-dark .fit li{color:rgba(255,255,255,.72)}
+
+/* --------------------------------------------------------- BENEFIT CARDS */
+.bens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));
+  gap:clamp(1rem,2vw,1.6rem)}
+.ben{background:var(--card);padding:1.85rem 1.75rem 2rem;border:1px solid var(--ink-12);
+  transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+.ben:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.09)}
+.ben .k{width:26px;height:30px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--paper-3);display:grid;place-items:center;font-family:var(--mono);font-size:10px;
+  color:var(--ink-70);margin-bottom:1.1rem}
+.ben:nth-child(1) .k{background:var(--emerald);color:#06210f}
+.ben h3{font-size:18.5px;letter-spacing:-.015em;margin-bottom:.6rem;font-weight:600}
+.ben p{font-size:14.5px;line-height:1.6;color:var(--ink-70)}
+.on-dark .ben{background:var(--felt-2);border-color:rgba(255,255,255,.14)}
+.on-dark .ben p{color:rgba(255,255,255,.7)}
+.on-dark .ben .k{background:#2c2c28;color:rgba(255,255,255,.7)}
+
+/* --------------------------------------------------------- RESOURCES */
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0;
+  border-top:1px solid var(--ink-12)}
+.res>div{padding:1.7rem 1.6rem 1.9rem;border-bottom:1px solid var(--ink-12);
+  border-right:1px solid var(--ink-12);transition:background .3s}
+.res>div:hover{background:var(--paper)}
+.res h4{font-size:16px;font-weight:600;margin-bottom:.5rem;letter-spacing:-.01em}
+.res p{font-size:13.5px;line-height:1.6;color:var(--ink-70)}
+.res .tag{margin-bottom:.9rem}
+.on-dark .res,.on-dark .res>div{border-color:rgba(255,255,255,.14)}
+.on-dark .res>div:hover{background:var(--felt-2)}
+.on-dark .res p{color:rgba(255,255,255,.7)}
+
+/* --------------------------------------------------- RADIAL JOURNEY (clearer) */
+.journey{position:relative;width:100%}
+.journey svg{width:100%;height:auto;display:block;overflow:visible}
+.jn-lab{font-family:var(--sans);font-size:13px;font-weight:600;fill:var(--ink);letter-spacing:-.01em}
+.jn-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;fill:var(--ink-45)}
+.jn-ring{fill:none;stroke:var(--ink-12);stroke-width:1;stroke-dasharray:3 5}
+.jn-path{fill:none;stroke:var(--ink-25);stroke-width:1.2;
+  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+  transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1)}
+.journey.drawn .jn-path{stroke-dashoffset:0}
+.jn-plate{fill:var(--card);stroke:var(--ink);stroke-width:1.2;transition:fill .25s}
+.jn-hub{fill:var(--ink)}
+.jn-hub-t{font-family:var(--sans);font-weight:600;fill:#fff;letter-spacing:-.01em}
+.jn-hub-s{font-family:var(--mono);fill:rgba(255,255,255,.6);font-size:9px;letter-spacing:.1em}
+.jn-node{cursor:default;opacity:0;transition:opacity .55s ease}
+.journey.drawn .jn-node{opacity:1}
+.jn-node:hover .jn-plate{fill:var(--emerald)}
+.jn-num{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;fill:var(--ink-45)}
+.on-dark .jn-lab{fill:#fff}
+.on-dark .jn-sub,.on-dark .jn-num{fill:rgba(255,255,255,.5)}
+.on-dark .jn-plate{fill:var(--felt-2);stroke:rgba(255,255,255,.55)}
+.on-dark .jn-hub{fill:#fff}
+.on-dark .jn-hub-t{fill:#000}
+.on-dark .jn-hub-s{fill:rgba(0,0,0,.6)}
+.on-dark .jn-ring{stroke:rgba(255,255,255,.14)}
+.on-dark .jn-path{stroke:rgba(255,255,255,.28)}
+/* the legend is what makes it readable at a glance — client asked for this */
+.jn-legend{display:flex;gap:1.6rem;flex-wrap:wrap;font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-45);margin-top:1.6rem}
+.jn-legend span{display:flex;align-items:center;gap:7px}
+.jn-legend i{width:11px;height:12.7px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--ink)}
+.jn-legend i.em{background:var(--emerald)}
+.jn-legend i.hollow{background:var(--ink-25)}
+.on-dark .jn-legend{color:rgba(255,255,255,.5)}
+.on-dark .jn-legend i{background:#fff}
+
+/* ---------------------------------------------------------------- BADGE */
+.badge-wrap{position:relative;display:inline-grid;place-items:center}
+.badge-svg{overflow:visible}
+.badge-ring{animation:spin 48s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-plate{fill:var(--ink)}
+.badge-hexline{fill:none;stroke:var(--emerald);stroke-width:1.2;
+  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+  transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1) .2s}
+.in-view .badge-hexline{stroke-dashoffset:0}
+.badge-tick{opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.in-view .badge-tick{opacity:1;transform:none}
+.badge-crit{display:grid;gap:.7rem}
+.badge-crit li{display:flex;gap:.75rem;align-items:flex-start;font-size:14.5px;line-height:1.5;
+  opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .5s}
+.badge-crit.in-view li{opacity:1;transform:none}
+.badge-crit .k{width:15px;height:17.3px;flex:0 0 15px;margin-top:3px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--emerald);display:grid;place-items:center}
+.badge-crit .k::after{content:"";width:5px;height:3px;border-left:1.4px solid #000;
+  border-bottom:1.4px solid #000;transform:rotate(-45deg) translate(0,-1px)}
+
+/* --------------------------------------------------------- TESTIMONIALS */
+/* pinned clippings — client explicitly liked these */
+.tst-pin{display:grid;gap:clamp(1.4rem,2.8vw,2.4rem);
+  grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+.tst-pin .clip{background:var(--card);padding:2rem 1.9rem 1.6rem;position:relative;
+  box-shadow:0 10px 24px rgba(0,0,0,.11),0 1px 3px rgba(0,0,0,.06);
+  transition:transform .4s cubic-bezier(.2,.8,.3,1),box-shadow .4s}
+.tst-pin .clip::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-8px;
+  width:16px;height:18.5px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--ink);box-shadow:0 2px 4px rgba(0,0,0,.28)}
+.tst-pin .clip:first-child::before{background:var(--emerald)}
+.tst-pin .clip:nth-child(odd){transform:rotate(-1deg)}
+.tst-pin .clip:nth-child(even){transform:rotate(.8deg)}
+.tst-pin .clip:nth-child(3n+2){margin-top:1.9rem;transform:rotate(1.2deg)}
+.tst-pin .clip:nth-child(3n){margin-top:.7rem;transform:rotate(-.6deg)}
+.tst-pin .clip:nth-child(4n+1)::before{left:30%}
+.tst-pin .clip:nth-child(3n+2)::before{left:64%}
+.tst-pin .clip:hover{transform:rotate(0) translateY(-4px);box-shadow:0 20px 38px rgba(0,0,0,.16)}
+.tst-col{display:grid;gap:clamp(2rem,3.6vw,3.2rem);
+  grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.tst-col .q{border-top:1px solid var(--ink-12);padding-top:1.3rem}
+.tst-body{font-family:var(--serif);font-size:16.5px;line-height:1.66;color:var(--ink-70)}
+.tst-body em{color:var(--ink);font-style:italic}
+.tst-by{margin-top:1.1rem;font-family:var(--mono);font-size:10px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-45)}
+.tst-by b{font-weight:400;color:var(--ink)}
+.on-dark .tst-body{color:rgba(255,255,255,.76)}
+.on-dark .tst-body em,.on-dark .tst-by b{color:#fff}
+.on-dark .tst-by{color:rgba(255,255,255,.45)}
+.on-dark .tst-col .q{border-color:rgba(255,255,255,.14)}
+.on-dark .tst-pin .clip{background:var(--felt-2)}
+
+/* feature story — Grania */
+.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.8rem,4vw,3.5rem);
+  align-items:center}
+@media(max-width:860px){.story{grid-template-columns:1fr}}
+.story .ph{position:relative;overflow:hidden;background:var(--paper-2)}
+.story .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story .quote{font-family:var(--serif);font-size:clamp(20px,2.1vw,29px);line-height:1.42;
+  letter-spacing:-.015em}
+.story .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-45);margin-top:1.6rem;line-height:1.8}
+.story .meta b{font-weight:400;color:var(--ink)}
+.on-dark .story .meta{color:rgba(255,255,255,.5)}
+.on-dark .story .meta b{color:#fff}
+.story-n{display:flex;gap:clamp(1.5rem,3vw,3rem);flex-wrap:wrap;margin-top:1.8rem;
+  padding-top:1.5rem;border-top:1px solid var(--ink-12)}
+.story-n div{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-45)}
+.story-n b{display:block;font-family:var(--sans);font-size:27px;letter-spacing:-.03em;
+  color:var(--ink);margin-bottom:.3rem;font-weight:600}
+.on-dark .story-n{border-color:rgba(255,255,255,.14)}
+.on-dark .story-n div{color:rgba(255,255,255,.5)}
+.on-dark .story-n b{color:#fff}
+
+/* ------------------------------------------------------------- APPLY FLOW */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));
+  gap:clamp(1rem,2vw,1.6rem);counter-reset:s}
+.step{position:relative;padding-top:1.3rem;border-top:2px solid var(--ink-12);counter-increment:s}
+.step::before{content:"0" counter(s);position:absolute;top:-1.9rem;left:0;font-family:var(--mono);
+  font-size:10px;letter-spacing:.15em;color:var(--ink-45)}
+.step.done{border-color:var(--emerald)}
+.step h4{font-size:16.5px;font-weight:600;margin-bottom:.45rem;letter-spacing:-.012em}
+.step p{font-size:14px;line-height:1.58;color:var(--ink-70)}
+.on-dark .step{border-color:rgba(255,255,255,.2)}
+.on-dark .step.done{border-color:var(--emerald)}
+.on-dark .step p{color:rgba(255,255,255,.7)}
+.on-dark .step::before{color:rgba(255,255,255,.45)}
+
+/* ---------------------------------------------------------------- LETTER */
+.letter{background:#FCFBF4;padding:clamp(2rem,4.2vw,3.6rem);position:relative;
+  box-shadow:0 20px 46px rgba(0,0,0,.12),0 2px 5px rgba(0,0,0,.06)}
+.letter::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.32;
+  mix-blend-mode:multiply;pointer-events:none}
+.letter p{font-family:var(--serif);font-size:clamp(16.5px,1.35vw,18.5px);line-height:1.74;
+  margin-bottom:1.1rem;position:relative;z-index:1;color:#1a1a18}
+.letter p.first::first-letter{font-family:var(--display);font-size:3.7em;float:left;line-height:.84;
+  padding:.06em .12em 0 0;font-weight:400}
+.letter em{font-style:italic;color:#000}
+.sig{font-family:var(--serif);font-style:italic;font-size:25px;transform:rotate(-2deg);
+  display:inline-block;margin-top:.5rem;position:relative;z-index:1}
+.sig-line{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-45);
+  text-transform:uppercase;margin-top:.8rem;position:relative;z-index:1}
+
+/* ----------------------------------------------------------- problem grid */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink-12)}
+.ledger>div{padding:2rem 1.9rem 2.2rem;border-bottom:1px solid var(--ink-12)}
+.ledger>div:nth-child(odd){border-right:1px solid var(--ink-12)}
+.ledger h3{font-size:18.5px;letter-spacing:-.015em;margin-bottom:.6rem;font-weight:600}
+.ledger p{font-size:15px;line-height:1.6;color:var(--ink-70)}
+.ledger .n{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-45);
+  display:block;margin-bottom:1.1rem}
+@media(max-width:760px){.ledger{grid-template-columns:1fr}.ledger>div:nth-child(odd){border-right:0}}
+.on-dark .ledger,.on-dark .ledger>div{border-color:rgba(255,255,255,.14)}
+.on-dark .ledger p{color:rgba(255,255,255,.7)}
+
+/* ---------------------------------------------------------------- FOOTER */
+.foot{background:var(--felt);color:#E8E7E1;padding:5rem 0 2rem}
+.foot a{text-decoration:none;color:rgba(255,255,255,.62)}
+.foot a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.5fr .85fr .85fr 1.1fr;gap:2.4rem}
+.foot h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:1rem;font-weight:400}
+.foot li{margin-bottom:.55rem;font-size:14px}
+.foot-sig{margin-top:3.5rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,.35)}
+.foot-sig .hand{font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:0;
+  color:rgba(255,255,255,.62);text-transform:none}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* dark section base */
+.on-dark{background:var(--felt);color:#F2F1EC}
+.on-dark .lede{color:rgba(255,255,255,.72)}
+.on-dark .eyebrow,.on-dark .small{color:rgba(255,255,255,.48)}
+.on-dark .hex-rule{color:rgba(255,255,255,.25)}
+
+/* grids */
+.g-2{display:grid;grid-template-columns:.95fr 1.25fr;gap:clamp(2rem,4.6vw,5rem)}
+.g-2r{display:grid;grid-template-columns:1.3fr .8fr;gap:clamp(2rem,4.6vw,4.5rem)}
+.g-side{display:grid;grid-template-columns:1fr 270px;gap:clamp(2rem,3.6vw,3.4rem)}
+@media(max-width:900px){.g-2,.g-2r,.g-side{grid-template-columns:1fr;gap:2.2rem}}
+.opt-wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:1.4rem;flex-wrap:wrap}
+.note-strip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-45);display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center}
+.on-dark .note-strip{color:rgba(255,255,255,.45)}
+
+/* photo */
+.ph{position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph-cap{font-family:var(--mono);font-size:10px;letter-spacing:.09em;color:var(--ink-45);
+  margin-top:.7rem;line-height:1.6;text-transform:uppercase}
+.ph-cap b{font-weight:400;color:var(--ink)}
+.on-dark .ph-cap{color:rgba(255,255,255,.45)}
+.on-dark .ph-cap b{color:#fff}
+
+/* ==================================================== HERO REVEAL (sticky) ===
+   The hero pins while the section after it slides up and covers it, so the next
+   section reads as a new page arriving rather than the page merely scrolling.
+   Pure CSS: the hero sticks at the top, and everything after it sits on a higher
+   layer painting its own background, so it physically occludes the pinned hero.
+
+   The host must NOT create a containing block for its sticky child — no
+   transform, no filter, no overflow other than visible/clip, or position:sticky
+   silently stops working. (#page uses overflow-x:clip, which is safe.)
+   ============================================================================ */
+/* The host wraps ONLY the hero and is exactly one screen tall. A sticky element
+   un-pins when its containing block's bottom scrolls past, so bounding the host
+   to 100vh means the hero pins for exactly one screen and is then released —
+   rather than staying composited behind an opaque sheet all the way down.
+   The sheet is a SIBLING, pulled up over the pinned hero by a negative margin. */
+/* The host is TALLER than the hero, and the sheet is pulled up into that extra
+   space. The difference (--reveal-travel) is the distance over which the sheet
+   climbs while the hero is still pinned — that overlap IS the effect. With
+   host==hero the sheet would arrive exactly as the hero left, flush, with
+   nothing appearing to pass over anything. */
+:root{--reveal-travel:62vh}
+.reveal-host{position:relative;height:calc(100vh + var(--reveal-travel));z-index:0}
+.hero-sticky{position:sticky;top:0;height:100vh;min-height:100vh}
+.reveal-over{position:relative;z-index:1;margin-top:calc(var(--reveal-travel) * -1)}
+/* The sheet is a positioning wrapper, not a themed surface — it must not paint
+   a background of its own, or it overrides every section inside it. Occlusion
+   comes from each section painting its own ground, which they all already do. */
+.reveal-over.lip{box-shadow:0 -30px 60px rgba(0,0,0,.34)}
+/* The first section inside the sheet is the leading edge, so it is the one that
+   must be opaque — a transparent first section would let the hero show through. */
+.reveal-over > :first-child{background-color:var(--white)}
+.reveal-over > :first-child.on-dark{background-color:var(--felt)}
+
+/* ================================================ PINNED CARD SEQUENCE ===
+   A tall outer section supplies the scroll distance. The inner pin holds a two
+   column layout: the left column states the problem once and never moves; the
+   right is a stage the cards fly through, entering low from the right, growing
+   to full size as they cross the centre, then leaving through the top right.
+
+   Scroll is never hijacked — the driver only maps the position already scrolled
+   to onto each card's transform, so flicking past behaves like a long section.
+   ======================================================================== */
+.seq{position:relative}
+.seq-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;
+  align-content:center}
+.seq-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(2rem,5vw,5rem);
+  align-items:center}
+
+/* left: the fixed statement */
+.seq-side{position:relative;z-index:3}
+.seq-pips{display:flex;gap:7px;margin-top:2.4rem}
+.seq-pips i{width:9px;height:10.4px;background:var(--ink-25);transition:background .35s;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.seq-pips i.on{background:var(--emerald)}
+.on-dark .seq-pips i{background:rgba(255,255,255,.22)}
+
+/* right: the stage the cards cross */
+.seq-stage{position:relative;height:clamp(330px,52vh,470px)}
+.seq-card{position:absolute;inset:0;
+  /* --x/--y are percentages of the stage box, so the path scales with it */
+  transform:translate3d(calc(var(--x,0) * 1%), calc(var(--y,0) * 1%), 0)
+            scale(var(--s,1)) rotate(calc(var(--r,0) * 1deg));
+  opacity:var(--o,0);
+  transform-origin:50% 50%;
+  will-change:transform,opacity}
+.seq-card .in{background:var(--card);border:1px solid var(--ink-12);
+  padding:clamp(1.7rem,2.6vw,2.4rem);height:100%;
+  display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 26px 60px rgba(0,0,0,.20)}
+.seq-card .n{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-45);
+  text-transform:uppercase;margin-bottom:1rem}
+.seq-card h3{font-size:clamp(23px,2.5vw,33px);letter-spacing:-.022em;line-height:1.1;
+  margin-bottom:.7rem;font-weight:600}
+.seq-card p{font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:var(--ink-70)}
+/* On a dark section the card stays PAPER, not a slightly-lighter grey. Card on
+   felt was 1.10:1 against its own background — the border was doing all the
+   work and the card read as a hole rather than an object. Paper on felt is
+   17.8:1, and it matches the pinned-clipping treatment used elsewhere. */
+.on-dark .seq-card .in{background:var(--card);border-color:rgba(0,0,0,.10);
+  color:var(--ink)}
+.on-dark .seq-card h3{color:var(--ink)}
+.on-dark .seq-card p{color:var(--ink-70)}
+.on-dark .seq-card .n{color:var(--ink-45)}
+/* the shadow has to be deeper on a dark ground or the card looks pasted on */
+.on-dark .seq-card .in{box-shadow:0 30px 70px rgba(0,0,0,.55)}
+/* the leading card carries the one accent — an emerald edge, so the active card
+   is identifiable at a glance without colouring the whole thing */
+.seq-card .in{border-left:3px solid var(--olive)}
+.on-dark .seq-card .in{border-left-color:var(--olive)}
+
+/* Reduced motion, short viewports and narrow screens get an ordinary stack:
+   no pin, no flight path. `.static` is set by JS; the media query covers the
+   case where JS never runs at all. */
+.seq.static .seq-pin{position:static;height:auto;overflow:visible;padding:6rem 0}
+.seq.static .seq-grid{grid-template-columns:1fr}
+.seq.static .seq-stage{height:auto;display:grid;gap:1.2rem;margin-top:2.5rem}
+.seq.static .seq-card{position:relative;inset:auto;
+  transform:none !important;opacity:1 !important}
+.seq.static .seq-card .in{height:auto}
+.seq.static .seq-pips{display:none}
+@media(max-width:900px){
+  .seq{height:auto !important}
+  .seq-pin{position:static;height:auto;overflow:visible;padding:5rem 0}
+  .seq-grid{grid-template-columns:1fr}
+  .seq-stage{height:auto;display:grid;gap:1.2rem;margin-top:2.5rem}
+  .seq-card{position:relative;inset:auto;transform:none !important;opacity:1 !important}
+  .seq-card .in{height:auto}
+  .seq-pips{display:none}
+}
+
+
+/* ==================================================== PHOTO, FULL BLEED ======
+   A real event photograph bleeding off the right edge of the page, shown as-is.
+   No mask, filter or gradient veil: each of those composites the image, which
+   softens it, and any veil over a group photo washes out the faces it exists to
+   show. The only overlay is a small dark wash behind the caption text.
+   ========================================================================== */
+.proof-split{display:grid;
+  /* The bleed is the page gutter: half of whatever .wrap leaves over. It must
+     be written in terms of the WRAP width, not `100%` — a custom property with
+     a percentage in it is resolved where it is USED, so inside the narrow grid
+     column `100%` became ~400px and the pull went off the screen. */
+  --bleed:calc((100vw - min(1200px, 92vw)) / 2);
+  grid-template-columns:minmax(0,clamp(340px,34vw,460px)) minmax(0,1fr);
+  gap:clamp(1.5rem,3vw,3.5rem);align-items:stretch}
+.proof-split > :first-child{
+  /* pull left, but never more than a comfortable margin: on a 1920 screen
+     55% of the gutter is ~198px, which puts the text against the edge */
+  margin-left:calc(-1 * min(var(--bleed) * 0.55, 72px));
+  display:flex;flex-direction:column;justify-content:center}
+/* The photo sets this section's height and the text is centred against it,
+   so the generous symmetric padding of .p-big leaves a dead band underneath.
+   Trim the bottom only — the top still needs to clear the section above. */
+section:has(> .wrap > .proof-split){padding-bottom:clamp(2.5rem,5vh,4rem)}
+.proof-split .photo-dissolve{margin-right:calc(var(--bleed) * -1)}
+
+/* The aside and the ledger link sit ON the photograph, in its lower left where
+   the blurred layer has already darkened it. Keeps them off the text column,
+   which was running long, and closes the dead space under the numbers. */
+.photo-dissolve{position:relative;isolation:isolate;display:flex;
+  flex-direction:column;justify-content:flex-end}
+.ph-overlay{position:absolute;left:0;right:auto;bottom:clamp(1.4rem,4vh,2.6rem);
+  z-index:3;width:min(46ch,54%);padding-left:clamp(1.2rem,2.5vw,2.2rem)}
+.ph-overlay .aside{color:rgba(255,255,255,.82);border-color:var(--olive);
+  font-size:11.5px;max-width:none}
+.ph-overlay .aside b{color:#fff}
+.ph-overlay .link-arrow{color:#fff;border-color:rgba(255,255,255,.45);margin-top:1.4rem;
+  display:inline-flex}
+.ph-overlay .link-arrow:hover{border-color:#fff}
+/* the overlay needs a floor to sit on — a soft dark wash, only under the text */
+.photo-dissolve .wash{position:absolute;left:0;right:0;bottom:0;height:58%;z-index:2;
+  pointer-events:none;
+  background:linear-gradient(to top,rgba(12,12,11,.86) 0%,rgba(12,12,11,.52) 38%,
+             transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 52%,transparent 82%);
+  mask-image:linear-gradient(to right,#000 0%,#000 52%,transparent 82%)}
+
+/* The photograph is shown plainly: no mask, no filter, no gradient veil.
+   Anything that composites or rasterises the image softens it, and a veil over
+   a group photo washes out the faces it is meant to show. */
+.photo-dissolve img{width:100%;height:auto;display:block;max-width:1600px}
+
+.photo-dissolve figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-45);line-height:1.6;margin-top:.7rem;
+  max-width:38ch}
+.photo-dissolve figcaption b{font-weight:400;color:var(--ink)}
+.on-dark .photo-dissolve figcaption{color:rgba(255,255,255,.45)}
+.on-dark .photo-dissolve figcaption b{color:#fff}
+
+@media(max-width:960px){
+  .proof-split{grid-template-columns:1fr;gap:2.5rem}
+  .proof-split .photo-dissolve{margin-right:calc(var(--bleed) * -1);
+    margin-left:calc(var(--bleed) * -1)}
+
+}
+
+
+/* ============================================== BENEFIT TRACK (scroll-driven) ===
+   Five cards on one horizontal rail, three visible at a time. The section is
+   tall; the rail pins and the track slides left as you scroll, so cards enter
+   from the right and leave to the left. Card 4 arriving pushes 1 and 2 out.
+
+   The track is moved with translate3d on ONE element rather than positioning
+   each card, so there is a single composited layer instead of five.
+   ======================================================================== */
+.btrack{position:relative;--gap:clamp(1rem,1.6vw,1.4rem);
+  /* its own gutter measure — --bleed on .proof-split is scoped there, and a
+     percentage inside a custom property re-resolves per element anyway */
+  --bleed:calc((100vw - min(1200px, 92vw)) / 2)}
+.btrack-pin{position:sticky;top:0;min-height:100vh;overflow:hidden;display:grid;
+  align-content:center;padding:clamp(2rem,6vh,5rem) 0}
+.btrack-head{position:relative;z-index:3}
+/* The view spans the full viewport (un-insetting the wrap on both sides) and has
+   NO padding: cards must be able to sit hard against, and travel past, both
+   edges. Padding here was holding the last card short of the right edge, so the
+   rail ran out of travel before anything appeared to come in from off-screen.
+   The starting inset is done by a leading spacer inside the rail instead, which
+   scrolls away like a card. */
+/* NOT a .wrap. Combining .wrap (width:min(1200px,92vw)) with negative margins
+   caps the box at 1200px and merely shifts it, so the rail was being clipped
+   mid-screen instead of at the window edge. The view is a plain full-width
+   block inside the pin, which already spans the viewport. */
+.btrack-view{overflow:hidden;margin-top:clamp(1.8rem,4vh,3rem);width:100%}
+.btrack-rail{display:flex;gap:var(--gap);width:max-content;
+  /* Card 1 starts exactly under the headline (one gutter in), and the run ends
+     with card 5 at the same inset on the right. Both are rail padding, so they
+     scroll away with the cards rather than clipping them. */
+  padding-left:var(--bleed,0px);
+  padding-right:var(--bleed,0px);
+  transform:translate3d(calc(var(--shift,0) * -1px),0,0);
+  will-change:transform}
+/* Sized so exactly three fit the view, whatever the viewport: a third of the
+   viewport minus its share of the gaps. Fixed clamps let 4-5 fit on a wide
+   screen, which left the rail almost nothing to travel. */
+.bcard{flex:0 0 auto;
+  /* exactly three across the viewport, gaps accounted for */
+  width:min(520px, calc((100vw - 4 * var(--gap)) / 3));
+  min-width:280px;
+  background:var(--card);border:1px solid var(--ink-12);
+  padding:1.8rem 1.7rem 2rem;display:flex;flex-direction:column;
+  transition:opacity .45s ease,box-shadow .45s ease,border-color .45s;
+  box-shadow:0 10px 26px rgba(0,0,0,.07)}
+/* the card in the middle of the three is the one being read */
+.bcard.near{box-shadow:0 22px 48px rgba(0,0,0,.14)}
+.bcard.far{opacity:.34}
+.bcard .k{width:27px;height:31px;flex:0 0 auto;display:grid;place-items:center;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  font-family:var(--mono);font-size:10px;margin-bottom:1.1rem}
+.bcard h3{font-size:19px;letter-spacing:-.015em;line-height:1.22;margin-bottom:.6rem;
+  font-weight:600}
+.bcard p{font-size:14.5px;line-height:1.62;color:var(--ink-70)}
+/* Black, white and emerald only — no invented tints. Cards alternate between
+   paper and ink so adjacent ones separate, and the number chip carries the one
+   emerald. An ink card inverts its own text, which is what gives the rail
+   rhythm without adding a single new hue. */
+.bcard{background:var(--white);border-color:var(--ink-12)}
+.bcard:nth-child(odd){background:var(--white)}
+.bcard:nth-child(even){background:var(--ink);border-color:var(--ink)}
+.bcard:nth-child(even) h3{color:var(--white)}
+.bcard:nth-child(even) p{color:rgba(255,255,255,.72)}
+.bcard .k{background:var(--ink);color:var(--white)}
+.bcard:nth-child(even) .k{background:var(--emerald);color:#06210f}
+/* the card being read gets the emerald chip whichever side it is on */
+.bcard.near .k{background:var(--emerald);color:#06210f}
+
+/* progress pips */
+.btrack-pips{display:flex;gap:7px;margin-top:2rem;position:relative;z-index:3}
+.btrack-pips i{width:9px;height:10.4px;background:var(--ink-25);transition:background .3s;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.btrack-pips i.on{background:var(--emerald)}
+.on-dark .bcard:nth-child(odd){background:var(--felt-2);border-color:rgba(255,255,255,.14)}
+.on-dark .bcard:nth-child(odd) h3{color:#fff}
+.on-dark .bcard:nth-child(odd) p{color:rgba(255,255,255,.72)}
+.on-dark .bcard:nth-child(even){background:var(--white);border-color:var(--white)}
+.on-dark .bcard:nth-child(even) h3{color:var(--ink)}
+.on-dark .bcard:nth-child(even) p{color:var(--ink-70)}
+.on-dark .bcard:nth-child(odd) .k{background:#fff;color:#000}
+.on-dark .btrack-pips i{background:rgba(255,255,255,.22)}
+
+/* Reduced motion, short viewports and phones: an ordinary grid, all five shown,
+   nothing pinned and nothing sliding. */
+.btrack.static .btrack-pin{position:static;min-height:0;overflow:visible;padding:0}
+.btrack.static .btrack-view{overflow:visible;margin:2rem 0 0;padding:0}
+.btrack.static .btrack-rail{width:auto;transform:none;flex-wrap:wrap;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.btrack.static .bcard{width:auto;opacity:1 !important;box-shadow:0 10px 26px rgba(0,0,0,.07)}
+.btrack.static .btrack-pips{display:none}
+@media(max-width:900px){
+  .btrack{height:auto !important}
+  .btrack-pin{position:static;min-height:0;overflow:visible;padding:0}
+  .btrack-view{overflow:visible;margin:2rem 0 0;padding:0}
+  .btrack-rail{width:auto;transform:none;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+  .bcard{width:auto;opacity:1 !important}
+  .btrack-pips{display:none}
+}
+
+/* =============================================== SCROLL MOTION LAYER === */
+[data-rv]{opacity:0;transform:translate3d(0,var(--rv-y,24px),0);
+  transition:opacity .8s cubic-bezier(.2,.8,.3,1),transform .9s cubic-bezier(.16,.9,.24,1)}
+[data-rv].shown{opacity:1;transform:none}
+/* line-by-line headline reveal */
+.rv-lines .ln{display:block;overflow:hidden}
+.rv-lines .ln>span{display:block;transform:translateY(105%);
+  transition:transform 1s cubic-bezier(.16,.9,.24,1)}
+.rv-lines.shown .ln>span{transform:none}
+/* scroll-linked progress rail */
+.rail{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--ink-12)}
+.rail i{position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:var(--emerald);
+  transition:height .1s linear}
+.on-dark .rail{background:rgba(255,255,255,.14)}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-sticky{position:relative;height:auto;min-height:0}
+  .reveal-host{height:auto}
+  .reveal-over{margin-top:0}
+  .reveal-over.lip{box-shadow:none}
+  .seq-pin{position:static;height:auto}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important}
+  [data-rv]{opacity:1;transform:none}
+  .rv-lines .ln>span{transform:none}
+  .cell.pre{opacity:1;transform:none}
+  .journey .jn-path{stroke-dashoffset:0}
+  .journey .jn-node{opacity:1}
+  .badge-hexline{stroke-dashoffset:0}
+  .badge-crit li,.badge-tick{opacity:1;transform:none}
+}

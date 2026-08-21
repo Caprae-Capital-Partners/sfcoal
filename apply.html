@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apply — Search Fund Coalition</title>
+<meta name="description" content="Joining SearcherBoost starts with a quick application, reviewed by hand, then a 20-minute call. Or start free with SFC Basic — no application needed.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="page"></div>
+<script src="assets/js/site.js"></script>
+<script>
+/* ==========================================================================
+   APPLY
+   The flow from the client's own doc: quick application, hand review, 20-minute
+   call, introductions. Fit and price repeat here on purpose — someone about to
+   spend time on a form deserves to be disqualified honestly first, and to see
+   exactly what they'd be paying for without navigating away.
+   ========================================================================== */
+(function(){
+  var S = SFC.S;
+  SFC.render([
+    S.nav({ tone:"dark", page:"apply" }),
+    S.heroPage({
+      eyebrow: "Ready to launch?",
+      head: "Four steps, one conversation.",
+      lede: "We review every application by hand. It keeps the community strong, the feedback " +
+            "sharp, and the conversations real for people who are actively searching."
+    }),
+
+    /* the process itself */
+    S.apply({ pad:"p-big" }),
+
+    /* be honest about fit before they spend time on a form */
+    S.fit({ pad:"p-big", tone:"dark" }),
+
+    /* full table: they are about to choose one */
+    S.tiers({ pad:"p-huge" }),
+
+    /* what they'd be joining */
+    S.proof({ pad:"p-big", tone:"dark" }),
+
+    S.newsletter({ pad:"p-huge", wrap:"wrap-n", grid:"", em:true,
+      head:"Not ready to apply?",
+      cta:"Join free",
+      note:"SFC Basic. Webinars, newsletter and local meetups &mdash; no application." }),
+    S.footer()
+  ]);
+})();
+</script>
+</body>
+</html>

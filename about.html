@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About — Search Fund Coalition</title>
+<meta name="description" content="Since 2020, SFC has been on a mission to support the ETA ecosystem with educational and networking events. A letter from the founder, the community, and the partners in the network.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="page"></div>
+<script src="assets/js/site.js"></script>
+<script>
+/* ==========================================================================
+   ABOUT
+   The founder letter lives here, which is where a letter belongs — the client
+   liked it for the personal feel, it just shouldn't be the first thing anyone
+   meets. Then the people, the network, and where the look came from.
+   ========================================================================== */
+(function(){
+  var S = SFC.S;
+  SFC.render([
+    S.nav({ tone:"dark", page:"about" }),
+    S.heroPage({
+      eyebrow: "About",
+      head: "A collective of experts who come together for actionable good.",
+      lede: "Since 2020, SFC has been on a mission to support the ETA ecosystem with educational " +
+            "and networking events."
+    }),
+
+    /* the letter, first thing on the page */
+    S.letter({ pad:"9vh 0 8vh" }),
+
+    /* the people it's about */
+    S.community({ pad:"p-big", tone:"dark", wrap:"wrap-w", hw:94 }),
+
+    /* what they say, at length — this is the right home for it */
+    S.testimonials({ pad:"p-big", head:"Pinned up as they came in" }),
+
+    /* the network around them */
+    S.partners({ pad:"p-mid" }),
+
+    /* how the whole thing fits together */
+    S.journey({ pad:"p-big", tone:"dark" }),
+
+    /* where the hexagons came from */
+    S.origin({ pad:"p-big" }),
+
+    S.next({ tone:"dark", eyebrow:"Come to one",
+      head:"Free meetups and webinars, open to anyone.",
+      href:"events.html", cta:"See events" }),
+
+    S.newsletter({ pad:"p-big", em:true }),
+    S.footer()
+  ]);
+})();
+</script>
+</body>
+</html>

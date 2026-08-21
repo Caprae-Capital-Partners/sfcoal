@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resources — Search Fund Coalition</title>
+<meta name="description" content="Free interviews, deal walkthroughs and a webinar archive, plus living documents and ETA discounts for SFC Pro members.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="page"></div>
+<script src="assets/js/site.js"></script>
+<script>
+/* ==========================================================================
+   RESOURCES
+   The client asked for free and discounted resources to be represented. Split
+   plainly into free and Pro, then answer the obvious next question — where do
+   these get used? — with the office-hours and peer-group benefits.
+   ========================================================================== */
+(function(){
+  var S = SFC.S;
+  SFC.render([
+    S.nav({ tone:"dark", page:"resources" }),
+    S.heroPage({
+      eyebrow: "Resources",
+      head: "Living documents, not templates.",
+      lede: "Deal memos. Post-close onboarding plans. Diligence workflows. All built by people in " +
+            "the game, not theory writers &mdash; plus thousands in savings across software and " +
+            "our preferred deal team network."
+    }),
+
+    /* the split, in full */
+    S.resources({ pad:"p-big" }),
+
+    /* a document is only worth what you do with it — so show the rooms */
+    S.benefits({ pad:"p-big", tone:"dark", limit:3, hcls:"h-md",
+      head:'Where the documents actually get used.',
+      link:{ href:"searcherboost.html", label:"All five member benefits" } }),
+
+    /* still exploring? the free tier is the honest answer */
+    S.fit({ pad:"p-big",
+      head:"Not ready for the paid room? Take the free one." }),
+
+    S.tiersMini({ pad:"p-mid", tone:"dark" }),
+
+    S.next({ eyebrow:"Where it gets used",
+      head:"Bring a live question to weekly office hours.",
+      href:"searcherboost.html", cta:"See SearcherBoost" }),
+
+    S.newsletter({ pad:"p-big", em:true,
+      head:"New resources go out to the list.",
+      cta:"Join free" }),
+    S.footer()
+  ]);
+})();
+</script>
+</body>
+</html>
